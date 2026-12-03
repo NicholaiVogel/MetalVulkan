@@ -51,7 +51,7 @@ cat > "$STAGE/VKD3D-Proton-MacOS-$DATE/BUILD.md" <<'BUILD'
 # Build & run (release ship)
 
 ## Toolchain
-- llvm-mingw-20260616-ucrt-macos-universal (clang 22.1.8) - exact shipped compiler
+- llvm-mingw-20261020-ucrt-macos-universal (clang 23.1.4) - exact shipped compiler
 - ninja, meson, Xcode (beta) for MoltenVK
 - See docs/Development.md and docs/requirements.md
 

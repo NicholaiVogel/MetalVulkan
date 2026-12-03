@@ -18,7 +18,7 @@ beginner's introduction to those tools.
 - macOS with Xcode and Command Line Tools installed.
 - Xcode 16+ with the Metal toolchain. Xcode 16 is the reference macOS 14
   compatibility toolchain; newer Xcode versions may target macOS 14 too.
-- `llvm-mingw-20260616-ucrt-macos-universal` with clang 22.1.8.
+- `llvm-mingw-20261020-ucrt-macos-universal` with clang 23.1.4 (the release workflow's `LLVM_MINGW_VERSION`).
 - Meson 1.x, Ninja, CMake, Python 3, Git, `zstd`, and `pkg-config`.
 - DirectX Shader Compiler (`dxc`) for SM 6.x HLSL/DXIL probe shaders.
 - A compatible Wine installation for Wine-side probes.

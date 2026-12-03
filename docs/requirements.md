@@ -12,7 +12,7 @@ the macOS 14 runtime path by itself.
 | Tool | Requirement | Used for |
 |---|---|---|
 | Xcode + Command Line Tools | Xcode 16+; Xcode 16 is the macOS 14 reference | Metal 3, metallib, universal MoltenVK build |
-| llvm-mingw | `20260616-ucrt-macos-universal`, clang 22.1.8 | x86_64 Windows DLLs and PE probes |
+| llvm-mingw | `20261020-ucrt-macos-universal`, clang 23.1.4 | x86_64 Windows DLLs and PE probes |
 | Meson + Ninja | current Homebrew versions | vkd3d-proton configuration/build |
 | CMake | current Homebrew version | MoltenVK dependencies/build tooling |
 | Python 3 | current supported version | deterministic packaging and helper scripts |

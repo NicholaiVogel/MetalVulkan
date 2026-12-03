@@ -167,7 +167,7 @@ fi
     echo "- Wine runner: $RUNNER"
     echo "- Wine runtime: $wine_version"
     echo "- Host: $(sw_vers -productVersion)"
-    echo "- Compiler: $("$WS/toolchain/llvm-mingw-20260616-ucrt-macos-universal/bin/x86_64-w64-mingw32-clang" --version | head -1)"
+    echo "- Compiler: $("$WS/toolchain/llvm-mingw-20261020-ucrt-macos-universal/bin/x86_64-w64-mingw32-clang" --version | head -1)"
     echo
     echo "## Staged modules and hashes"
     echo
