@@ -1,0 +1,40 @@
+# Throwaway: MetalSharp's MoltenVK (scripts/build-moltenvk.sh, as release.yml's "universal MoltenVK" job), on the
+# Intel runner this fork can get (macos-26 runners never start for it). Xcode 26.x, macOS 26 SDK.
+name: MoltenVK (Intel runner)
+on:
+  push:
+    branches: [ci-moltenvk-intel]
+jobs:
+  moltenvk:
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: |
+          X="$(find /Applications -maxdepth 1 -name 'Xcode_*.app' | sort -V | tail -1)"
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          SDK="$(xcrun --sdk macosx --show-sdk-version)"; echo "macOS SDK $SDK"
+          [ "${SDK%%.*}" -ge 26 ] || { echo "needs the macOS 26 SDK" >&2; exit 1; }
+          git config --global user.name "MetalSharp"
+          git config --global user.email "metalsharp@users.noreply.github.com"
+      - name: Sources
+        run: bash scripts/fetch-sources.sh moltenvk
+      - name: Check the change is in
+        run: grep -n "kAMDVendorId;" sources/MoltenVK/MoltenVK/MoltenVK/GPUObjects/MVKDevice.mm
+      - name: Build
+        run: bash scripts/build-moltenvk.sh --externals
+      - name: Package
+        run: |
+          set -euo pipefail
+          cd artifacts/mvk-new
+          lipo -archs libMoltenVK.dylib
+          codesign -f -s - libMoltenVK.dylib
+          git -C "$GITHUB_WORKSPACE/sources/MoltenVK" log --oneline -2 > SOURCE.txt
+          echo "MetalVulkan $(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)" >> SOURCE.txt
+          shasum -a 256 libMoltenVK.dylib | tee SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moltenvk-amd-robustness2
+          path: artifacts/mvk-new/
