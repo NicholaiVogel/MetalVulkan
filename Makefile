@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-LLVM_MINGW ?= $(ROOT)/toolchain/llvm-mingw-20260616-ucrt-macos-universal
+LLVM_MINGW ?= $(ROOT)/toolchain/llvm-mingw-20261020-ucrt-macos-universal
 BUILD_DIR ?= $(ROOT)/artifacts/build
 STAGE_DIR ?= $(ROOT)/artifacts/stage-dxr
 WINE_RUNNER ?= /tmp/run-probe.sh

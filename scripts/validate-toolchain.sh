@@ -8,11 +8,11 @@ ok()  { echo "  PASS  $1"; pass=$((pass+1)); }
 bad() { echo "  FAIL  $1"; fail=$((fail+1)); }
 
 echo "== llvm-mingw =="
-LM="$WS/toolchain/llvm-mingw-20260616-ucrt-macos-universal"
+LM="$WS/toolchain/llvm-mingw-20261020-ucrt-macos-universal"
 [ -x "$LM/bin/x86_64-w64-mingw32-clang" ] && ok "x86_64-w64-mingw32-clang" || bad "x86_64-w64-mingw32-clang"
 V=$("$LM/bin/x86_64-w64-mingw32-clang" --version 2>/dev/null | head -1)
 echo "      $V"
-echo "$V" | grep -q '22.1.8' && ok "clang 22.1.8 (shipped-build compiler match)" || bad "clang 22.1.8 expected"
+echo "$V" | grep -q '23.1.4' && ok "clang 23.1.4 (shipped-build compiler match)" || bad "clang 23.1.4 expected"
 
 echo "== build tools =="
 for t in ninja meson cmake; do
@@ -60,8 +60,9 @@ WINE_BIN="${WINE_BIN:-$(command -v wine 2>/dev/null || true)}"
 [ -n "$WINE_BIN" ] && "$WINE_BIN" --version 2>/dev/null | head -1 | sed 's/^/      /' || true
 
 echo "== sources (fresh clones) =="
-for s in vkd3d-proton MoltenVK SPIRV-Cross dxvk-macos; do
-  if git -C "$WS/sources/$s" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+# SPIRV-Cross is MoltenVK's External checkout (scripts/fetch-sources.sh); dxvk-macos is the DXGI lane's own clone
+for s in vkd3d-proton MoltenVK MoltenVK/External/SPIRV-Cross dxvk-macos; do
+  if [ -e "$WS/sources/$s/.git" ]; then
     C=$(git -C "$WS/sources/$s" log -1 --format='%h %s' 2>/dev/null | cut -c1-60)
     ok "$s ($C)"
   else

@@ -4,7 +4,7 @@
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export WS
 # An llvm-mingw set by the caller (CI downloads one) is kept.
-export LLVM_MINGW="${LLVM_MINGW:-$WS/toolchain/llvm-mingw-20260616-ucrt-macos-universal}"
+export LLVM_MINGW="${LLVM_MINGW:-$WS/toolchain/llvm-mingw-20261020-ucrt-macos-universal}"
 export PATH="$LLVM_MINGW/bin:/opt/homebrew/bin:$PATH"
 # Xcode/Metal toolchain. Override XCODE_DEVELOPER_DIR for another install.
 # The default is only taken where it exists, so another machine keeps its selected Xcode.
