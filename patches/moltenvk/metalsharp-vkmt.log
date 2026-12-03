@@ -1,3 +1,4 @@
+3b7c619d MoltenVK: robustBufferAccess2, robustImageAccess2 and nullDescriptor on AMD GPUs, so DXVK and VKD3D-Proton accept an Intel Mac's Radeon
 b9ddf725 MoltenVK: MetalFX temporal scales take a reactive mask, jittered motion vectors and regions inside their images
 9623094d MoltenVK: command buffers encode at submission again unless prefill is configured
 1fdcc1e9 MoltenVK: prefilled command buffers hold at most half the queue's Metal command buffers; trace setting from a file
