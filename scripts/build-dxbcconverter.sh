@@ -14,7 +14,9 @@ mkdir -p "$BUILD" "$OUT"
 # DXC's predefined options, without SPIR-V code generation (the converter needs none of it)
 sed -e 's/set(ENABLE_SPIRV_CODEGEN ON/set(ENABLE_SPIRV_CODEGEN OFF/' -e 's/set(SPIRV_BUILD_TESTS ON/set(SPIRV_BUILD_TESTS OFF/' \
     "$SRC/cmake/caches/PredefinedParams.cmake" > "$BUILD/params.cmake"
-cmake -S "$SRC" -B "$BUILD" -G Ninja -C "$BUILD/params.cmake" -DCMAKE_BUILD_TYPE=Release \
+# CLANG_FORMAT_EXE empty: with a clang-format installed, DXC formats its generated headers and fails the build when
+# they differ from the checked-in ones, which another clang-format version makes them do
+cmake -S "$SRC" -B "$BUILD" -G Ninja -C "$BUILD/params.cmake" -DCMAKE_BUILD_TYPE=Release -DCLANG_FORMAT_EXE= \
     -DHLSL_BUILD_DXILCONV=ON -DHLSL_INCLUDE_TESTS=OFF -DLLVM_INCLUDE_TESTS=OFF \
     -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 >/dev/null
 ninja -C "$BUILD" dxbcconverter
